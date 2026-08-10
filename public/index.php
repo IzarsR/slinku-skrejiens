@@ -6,19 +6,16 @@ if (irPiesledzies()) {
     exit;
 }
 
+$virsraksts = 'Sākumlapa';
+require_once __DIR__ . '/../includes/header.php';
 ?>
 
-<!DOCTYPE html>
-<html lang="lv">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sākumlapa</title>
-    <link rel="stylesheet" href="assets/css/style.css">
-</head>
-<body>
-    <h1>Laipni lūdzam!</h1>
-    <!-- JĀPIEVIENO BŪS ĪSS APRAKSTS + POGAS!!!! -->
-    <p><a href="login.php">Pieslēgties</a> vai <a href="register.php">reģistrēties</a>.</p>
-</body>
-</html>
+            <h1>Laipni lūdzam!</h1>
+            <p>Slinko Skrējiens ir vienkārša aplikācija, kurā vari izveidot grupu, izaicināt draugus un sekot, kurš ir noskrējis visvairāk.</p>
+            <p>Tas, kurš izaicinājuma beigās būs noskrējis vismazāk, pilda sodu, ko pirms starta izlozē no dalībnieku priekšlikumiem.</p>
+            <div class="actions">
+                <a class="btn" href="login.php">Pieslēgties</a>
+                <a class="btn btn-secondary" href="register.php">Reģistrēties</a>
+            </div>
+
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>

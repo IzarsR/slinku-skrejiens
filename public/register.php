@@ -6,10 +6,24 @@ require_once __DIR__ . '/../includes/auth.php';
 $errors = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $name = trim($_POST['name']);
-    $email = trim($_POST['email']);
-    $password = $_POST['password'];
-    $confirmPassword = $_POST['confirm_password'];
+    $name = trim($_POST['name'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+    $password = $_POST['password'] ?? '';
+    $confirmPassword = $_POST['confirm_password'] ?? '';
+
+    if (!parbauditTokenu()) {
+        $errors[] = 'Nederīgs pieprasījums, mēģini vēlreiz';
+    }
+    if (empty($name)) {
+        $errors[] = 'Jānorāda vārds';
+    } elseif (mb_strlen($name) > 100) {
+        $errors[] = 'Vārds nedrīkst būt garāks par 100 simboliem';
+    }
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $errors[] = 'Nederīgs e-pasta formāts';
+    } elseif (mb_strlen($email) > 150) {
+        $errors[] = 'E-pasts nedrīkst būt garāks par 150 simboliem';
+    }
     if ($password !== $confirmPassword) {
         $errors[] = 'Paroles nesakrīt';
     }
@@ -28,30 +42,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 }
+$virsraksts = 'Reģistrācija';
+require_once __DIR__ . '/../includes/header.php';
 ?>
 
-<!DOCTYPE html>
-<html lang="lv">
-<head>
-    <meta charset="UTF-8">
-    <title>Reģistrācija</title>
-    <link rel="stylesheet" href="assets/css/style.css">
-</head>
-<body>
-    <?php if (!empty($errors)): ?>
-        <ul style="color: red;">
-            <?php foreach ($errors as $error): ?>
-                <li><?= htmlspecialchars($error) ?></li>
-            <?php endforeach; ?>
-        </ul>
-    <?php endif; ?>
-    <form method="POST" action="register.php">
-        <input type="text" name="name" placeholder="Vārds" required>
-        <input type="email" name="email" placeholder="Email" required>
-        <input type="password" name="password" placeholder="Parole" required>
-        <input type="password" name="confirm_password" placeholder="Apstiprini paroli" required>
-        <button type="submit">Reģistrēties</button>
-    </form>
-    <p>Jau ir konts? <a href="login.php">Pieslēgties</a></p>
-</body>
-</html>
+            <h1>Reģistrācija</h1>
+            <?php if (!empty($errors)): ?>
+                <ul class="error">
+                    <?php foreach ($errors as $error): ?>
+                        <li><?= htmlspecialchars($error) ?></li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
+            <form method="POST" action="register.php">
+                <?= tokenaLauks() ?>
+                <input type="text" name="name" placeholder="Vārds" value="<?= htmlspecialchars($name ?? '') ?>" maxlength="100" required>
+                <input type="email" name="email" placeholder="Email" value="<?= htmlspecialchars($email ?? '') ?>" required>
+                <input type="password" name="password" placeholder="Parole" required>
+                <input type="password" name="confirm_password" placeholder="Apstiprini paroli" required>
+                <button type="submit">Reģistrēties</button>
+            </form>
+            <p>Jau ir konts? <a href="login.php">Pieslēgties</a></p>
+
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>
